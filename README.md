@@ -1,20 +1,42 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+ <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+ </div>
+ 
+# Lumina Anatomia
 
-# Run and deploy your AI Studio app
+An interactive, high-fidelity animal anatomy explorer with X-ray style visualizations for Cow, Elephant, Shark, and Cat.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/drive/1ld72vdkH-4VuQQGjxN5KyQak12l-zV87
+- React (Vite)
+- TypeScript
+- Tailwind CSS via CDN (configured in `index.html`)
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+**Prerequisites:** Node.js (LTS recommended)
 
+1. Install dependencies: `npm install`
+2. Start the dev server: `npm run dev`
+3. Open the printed local URL in your browser.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Build
+
+- Create a production build: `npm run build`
+- Preview the production build locally: `npm run preview`
+
+## Deployment
+
+This project is optimized for deployment on Vercel:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Pushes to the main branch of the connected GitHub repo trigger new deployments automatically.
+
+## Environment / API Keys
+
+This version does **not** use any external API keys at runtime.
+
+- Anatomical facts are served from local fallback data in `services/geminiService.ts`.
+- `.env.local` is not required for normal usage.

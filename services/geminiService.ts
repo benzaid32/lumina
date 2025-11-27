@@ -1,8 +1,4 @@
-import { GoogleGenAI, Type } from "@google/genai";
 import { AnatomicalFact } from "../types";
-
-const apiKey = process.env.API_KEY || '';
-const ai = new GoogleGenAI({ apiKey });
 
 const FALLBACK_DATA: Record<string, AnatomicalFact[]> = {
   "Cow": [
@@ -79,14 +75,6 @@ export const fetchAnatomicalFacts = async (subject: string): Promise<AnatomicalF
   // Simulate system delay
   await new Promise(resolve => setTimeout(resolve, 1200));
 
-  if (!apiKey) {
-    return FALLBACK_DATA[subject] || FALLBACK_DATA["Cow"];
-  }
-
-  try {
-    return FALLBACK_DATA[subject] || FALLBACK_DATA["Cow"];
-  } catch (error) {
-    console.error("Gemini API Error:", error);
-    return FALLBACK_DATA[subject] || [];
-  }
+  // Always return local fallback data; no external API calls or env vars used
+  return FALLBACK_DATA[subject] || FALLBACK_DATA["Cow"];
 };
