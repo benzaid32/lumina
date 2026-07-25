@@ -10,8 +10,11 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-artifacts
 *.local
+
+# Local browser QA artifacts
+edge-*/
+lumina-*-check.png
 
 # Editor directories and files
 .vscode/*
