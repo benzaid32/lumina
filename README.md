@@ -1,42 +1,31 @@
-<div align="center">
- <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
- </div>
- 
 # Lumina Anatomia
 
-An interactive, high-fidelity animal anatomy explorer with X-ray style visualizations for Cow, Elephant, Shark, and Cat.
+An interactive visual study comparing the external form and anatomical reference illustrations of four animal specimens.
 
-## Tech Stack
+## What it includes
 
-- React (Vite)
-- TypeScript
-- Tailwind CSS via CDN (configured in `index.html`)
+- Cow, elephant, shark, and cat specimens
+- A pointer- and touch-controlled anatomical lens
+- A full anatomical view for touch and keyboard users
+- Short structural notes stored locally in the project
+- Responsive layouts for desktop and mobile
 
-## Run Locally
+The imagery is presented as reference illustration, not diagnostic material.
 
-**Prerequisites:** Node.js (LTS recommended)
+## Run locally
 
-1. Install dependencies: `npm install`
-2. Start the dev server: `npm run dev`
-3. Open the printed local URL in your browser.
+Requires a current Node.js LTS release.
 
-## Build
+```sh
+npm install
+npm run dev
+```
 
-- Create a production build: `npm run build`
-- Preview the production build locally: `npm run preview`
+## Production build
 
-## Deployment
+```sh
+npm run build
+npm run preview
+```
 
-This project is optimized for deployment on Vercel:
-
-- Build command: `npm run build`
-- Output directory: `dist`
-
-Pushes to the main branch of the connected GitHub repo trigger new deployments automatically.
-
-## Environment / API Keys
-
-This version does **not** use any external API keys at runtime.
-
-- Anatomical facts are served from local fallback data in `services/geminiService.ts`.
-- `.env.local` is not required for normal usage.
+Vite writes the production output to `dist`.

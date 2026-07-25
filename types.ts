@@ -13,14 +13,3 @@ export interface AnimalData {
   imageXray: string;
   series: string;
 }
-
-export interface ComparisonData {
-  subject: string;
-  imageUrl: string;
-  facts: AnatomicalFact[];
-}
-
-export enum ViewMode {
-  REALISTIC = 'REALISTIC',
-  ANATOMICAL = 'ANATOMICAL'
-}
