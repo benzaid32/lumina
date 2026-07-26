@@ -4,7 +4,6 @@ import ComparisonSlider from './components/ComparisonSlider';
 import InfoCard from './components/InfoCard';
 import MenuOverlay from './components/MenuOverlay';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import TextReveal from './components/TextReveal';
 import { AnatomicalFact, AnimalData } from './types';
 import { Icons } from './components/Icons';
@@ -15,8 +14,8 @@ const ANIMALS: AnimalData[] = [
     name: 'Cow',
     scientificName: 'Bos Taurus',
     description: 'Interactive exploration of the domestic cow biological structure.',
-    imageNormal: 'https://framerusercontent.com/images/N4NLCk2rHGG9ERDyTStzPgJO8.png',
-    imageXray: 'https://framerusercontent.com/images/cQ6ju7C6g6Bkc13uJSAQEatGF8.jpeg',
+    imageNormal: 'https://framerusercontent.com/images/N4NLCk2rHGG9ERDyTStzPgJO8.png?scale-down-to=2048',
+    imageXray: 'https://framerusercontent.com/images/cQ6ju7C6g6Bkc13uJSAQEatGF8.jpeg?scale-down-to=2048',
     series: 'Bovine Anatomy'
   },
   {
@@ -24,8 +23,8 @@ const ANIMALS: AnimalData[] = [
     name: 'Elephant',
     scientificName: 'Loxodonta',
     description: 'Structural analysis of the largest terrestrial mammal.',
-    imageNormal: 'https://framerusercontent.com/images/uSvR7K7qa3yD1641Ev7Wtf4aw.png',
-    imageXray: 'https://framerusercontent.com/images/P2IQfqpOPNUouDEgofpShAcFM.jpeg',
+    imageNormal: 'https://framerusercontent.com/images/uSvR7K7qa3yD1641Ev7Wtf4aw.png?scale-down-to=2048',
+    imageXray: 'https://framerusercontent.com/images/P2IQfqpOPNUouDEgofpShAcFM.jpeg?scale-down-to=2048',
     series: 'Proboscidea'
   },
   {
@@ -33,8 +32,8 @@ const ANIMALS: AnimalData[] = [
     name: 'Shark',
     scientificName: 'Selachimorpha',
     description: 'Cartilaginous skeletal system of apex marine predators.',
-    imageNormal: 'https://framerusercontent.com/images/V5l1IkGg4WFFQHNOqg1RxWRajzs.png',
-    imageXray: 'https://framerusercontent.com/images/Tlj1wjtzFIuyyyczXoLk8vwMsQo.jpeg',
+    imageNormal: 'https://framerusercontent.com/images/V5l1IkGg4WFFQHNOqg1RxWRajzs.png?scale-down-to=2048',
+    imageXray: 'https://framerusercontent.com/images/Tlj1wjtzFIuyyyczXoLk8vwMsQo.jpeg?scale-down-to=2048',
     series: 'Marine'
   },
   {
@@ -42,8 +41,8 @@ const ANIMALS: AnimalData[] = [
     name: 'Cat',
     scientificName: 'Felis Catus',
     description: 'Musculoskeletal adaptations for agility and vertical movement.',
-    imageNormal: 'https://framerusercontent.com/images/9Nc7lWgUY135q8UUs1IksEScoE.png',
-    imageXray: 'https://framerusercontent.com/images/D7rK9RlpyYd2qEkHfOuTyHFsU.jpeg',
+    imageNormal: 'https://framerusercontent.com/images/9Nc7lWgUY135q8UUs1IksEScoE.png?scale-down-to=2048',
+    imageXray: 'https://framerusercontent.com/images/D7rK9RlpyYd2qEkHfOuTyHFsU.jpeg?scale-down-to=2048',
     series: 'Feline'
   }
 ];
@@ -73,16 +72,11 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-[#F7F7F7] selection:bg-blue-500 selection:text-white font-sans overflow-x-hidden cursor-none">
-      
-      {/* Ambient Glow Atmosphere */}
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-400/5 blur-[120px] rounded-full pointer-events-none mix-blend-multiply animate-pulse" style={{ animationDuration: '8s' }}></div>
-      
-      <CustomCursor />
+    <div className="min-h-screen flex flex-col relative bg-[#F7F7F7] selection:bg-blue-500 selection:text-white font-sans overflow-x-hidden">
       <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       {/* Header - Ultra Minimal & Black Logo */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-8 py-8 flex justify-between items-center transition-all duration-500">
+      <nav className="fixed top-0 left-0 right-0 z-50 px-5 py-6 sm:px-8 sm:py-8 flex justify-between items-center transition-all duration-500">
         <div className="flex items-center gap-4 opacity-90 hover:opacity-100 transition-opacity interactive">
           {/* Logo is white in source, 'invert' makes it black for light theme */}
           <img 
@@ -101,10 +95,10 @@ const App: React.FC = () => {
       </nav>
 
       {/* Main Content */}
-      <main className="relative z-10 w-full max-w-[1400px] mx-auto pt-32 pb-12 px-6 flex flex-col items-center flex-grow">
+      <main className="relative z-10 w-full max-w-[1400px] mx-auto pt-24 sm:pt-32 pb-10 sm:pb-12 px-4 sm:px-6 flex flex-col items-center flex-grow">
         
         {/* Title Section - De-cluttered & Tiny */}
-        <div key={key} className="w-full mb-12 flex flex-col items-center text-center relative z-20">
+        <div key={key} className="w-full mb-8 sm:mb-12 flex flex-col items-center text-center relative z-20">
             {/* Removed the blue series text here as requested */}
             
             <TextReveal delay={200}>
@@ -121,15 +115,18 @@ const App: React.FC = () => {
         </div>
 
         {/* Hero Interactive Area */}
-        <div className="relative w-full max-w-5xl mx-auto mb-16 animate-in fade-in zoom-in duration-1000 slide-in-from-bottom-8">
+        <div className="relative w-full max-w-5xl mx-auto mb-10 sm:mb-16 animate-in fade-in zoom-in duration-700 slide-in-from-bottom-8">
             <ComparisonSlider 
                 imageNormal={selectedAnimal.imageNormal}
                 imageXray={selectedAnimal.imageXray}
             />
 
             {/* Floating Controls Bar - Compact & Glass */}
-            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 z-40">
-                <div className="glass-panel py-2 pl-5 pr-2 rounded-full flex items-center gap-6 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] border border-white/60">
+            <div
+                data-testid="scan-controls"
+                className="relative z-40 mt-3 flex justify-center sm:absolute sm:-bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:mt-0"
+            >
+                <div className="glass-panel py-2 pl-4 sm:pl-5 pr-2 rounded-full flex items-center gap-4 sm:gap-6 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] border border-white/60">
                     <div className="flex items-center gap-3 pr-2 border-r border-black/5">
                          <div className={`w-1.5 h-1.5 rounded-full ${analyzed ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : 'bg-blue-500 animate-pulse shadow-[0_0_8px_rgba(59,130,246,0.6)]'}`}></div>
                          <span className="text-[9px] font-bold uppercase tracking-widest text-gray-500">
@@ -158,8 +155,11 @@ const App: React.FC = () => {
         </div>
 
         {/* Specimen Selector - Text Only */}
-        <div className="w-full max-w-3xl mx-auto mb-20 flex justify-center">
-            <div className="flex items-center gap-8 md:gap-16 overflow-x-auto no-scrollbar py-4 px-4 mask-fade">
+        <div
+            data-testid="species-selector"
+            className="w-full max-w-3xl mx-auto mb-12 sm:mb-20 flex justify-center"
+        >
+            <div className="w-full flex items-center justify-between sm:justify-center gap-4 sm:gap-10 md:gap-16 overflow-x-auto no-scrollbar py-3 sm:py-4 px-1 sm:px-4">
                 {ANIMALS.map((animal) => (
                     <button
                         key={animal.id}
